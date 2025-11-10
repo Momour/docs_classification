@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+
+# Base de données
+*.db
+*.sqlite
+*.sqlite3
+
+# Dossiers de traitement (documents sensibles)
+input/*
+!input/.gitkeep
+processing/*
+!processing/.gitkeep
+output/*
+!output/.gitkeep
+validation/*
+!validation/.gitkeep
+archive/*
+!archive/.gitkeep
+quarantine/*
+!quarantine/.gitkeep
+
+# Cache
+.hash_cache.json
+__pycache__/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Fichiers temporaires
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Documents sensibles
+*.pdf
+*.docx
+*.doc
+*.jpg
+*.jpeg
+*.png
+*.tiff
+*.bmp
+
+# Exceptions: garder exemples
+!docs/examples/*.pdf
+!docs/examples/*.jpg
