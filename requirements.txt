@@ -1,0 +1,25 @@
+# LLM local
+ollama>=0.1.0
+
+# Extraction texte
+PyMuPDF>=1.23.0
+pytesseract>=0.3.10
+pdf2image>=1.16.3
+Pillow>=10.0.0
+opencv-python>=4.8.0
+docx2txt>=0.8
+pikepdf>=8.0.0
+
+# Pipeline et monitoring
+watchdog>=3.0.0
+loguru>=0.7.0
+tqdm>=4.66.0
+
+# Validation UI
+streamlit>=1.28.0
+
+# NLP et métadonnées
+spacy>=3.7.0
+
+# Utilitaires
+python-dateutil>=2.8.0

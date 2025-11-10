@@ -1,0 +1,153 @@
+LISTE DES FICHIERS DU PROJET
+=============================
+
+📋 DOCUMENTATION
+----------------
+README.md                 - Documentation principale du projet
+QUICKSTART.md            - Guide de démarrage rapide pas-à-pas
+EXAMPLES_CONFIG.md       - Exemples de configuration
+PROJECT_FILES.md         - Description détaillée des fichiers
+
+
+🐍 SCRIPTS PYTHON PRINCIPAUX
+-----------------------------
+main.py                  - Script principal - Surveillance continue du dossier input/
+batch_processor.py       - Traitement par lot d'un dossier existant
+validation_ui.py         - Interface web Streamlit pour validation manuelle
+test_installation.py     - Script de test de l'installation
+
+
+🔧 MODULES PYTHON
+-----------------
+config.py                - Configuration centralisée (chemins, seuils, prompts)
+database.py              - Gestion base de données SQLite
+document_processor.py    - Extraction texte multi-format (PDF, DOCX, images, OCR)
+classifier.py            - Classification via Ollama/Mistral
+file_watcher.py          - Surveillance dossier avec watchdog
+utils.py                 - Fonctions utilitaires (hash, déplacement fichiers, etc.)
+
+
+📦 CONFIGURATION
+----------------
+requirements.txt         - Liste des dépendances Python
+.gitignore              - Fichiers à ignorer pour Git
+
+
+🪟 SCRIPTS WINDOWS (.BAT)
+--------------------------
+start_surveillance.bat   - Lancer la surveillance continue (double-clic)
+start_batch.bat          - Lancer traitement par lot (double-clic)
+start_validation.bat     - Lancer interface de validation (double-clic)
+test_install.bat         - Tester l'installation (double-clic)
+
+
+📂 STRUCTURE DOSSIERS (créés automatiquement)
+----------------------------------------------
+input/                   - Dossier surveillé (ajoutez vos documents ici)
+processing/              - Documents en cours de traitement
+output/                  - Documents classés et validés
+  ├── SANTÉ/
+  ├── ADMINISTRATIF/
+  ├── HISTORIQUE/
+  └── PERSONNEL/
+validation/              - Documents nécessitant validation manuelle
+  └── classification_log.db
+archive/                 - Archive horodatée des documents traités
+quarantine/              - Documents en erreur
+logs/                    - Fichiers de logs
+  ├── app.log           - Logs application
+  ├── error.log         - Logs erreurs uniquement
+  └── structured.json   - Logs format JSON
+
+
+🚀 UTILISATION RAPIDE
+---------------------
+
+1. PREMIÈRE FOIS:
+   - Double-clic sur test_install.bat
+   - Vérifier que tous les tests passent (✅)
+
+2. MODE SURVEILLANCE CONTINUE:
+   - Double-clic sur start_surveillance.bat
+   - Ajoutez des fichiers dans input/
+   - Le système les traite automatiquement
+
+3. MODE BATCH (dossier existant):
+   - Double-clic sur start_batch.bat
+   - Entrez le chemin du dossier à traiter
+
+4. VALIDATION MANUELLE:
+   - Double-clic sur start_validation.bat
+   - Interface web s'ouvre dans le navigateur
+   - Validez les documents à faible confiance
+
+
+📊 FLUX DE TRAITEMENT
+----------------------
+
+Document → input/
+    ↓
+Extraction texte (natif ou OCR)
+    ↓
+Classification Mistral
+    ↓
+┌─────────────────┬─────────────────┐
+│ Confiance ≥90%  │ Confiance <90%  │
+│ Auto-validation │ Validation      │
+│ → output/       │ manuelle        │
+└─────────────────┴─────────────────┘
+
+
+💡 PERSONNALISATION
+-------------------
+
+Éditer config.py pour:
+- Changer seuils de confiance (ligne ~47)
+- Ajouter catégories (ligne ~28)
+- Modifier prompt de classification (ligne ~68)
+- Ajuster chemins Tesseract (ligne ~56)
+
+
+🐛 PROBLÈMES COURANTS
+---------------------
+
+"Ollama not accessible"
+  → ollama serve
+
+"Tesseract not found"
+  → Vérifier chemin dans config.py
+
+"ModuleNotFoundError"
+  → Réactiver venv: venv\Scripts\activate
+  → Réinstaller: pip install -r requirements.txt
+
+
+📈 PERFORMANCES ATTENDUES
+-------------------------
+
+Intel i7 16GB RAM:
+- PDF natif: 180 docs/min
+- PDF scanné: 25 docs/min
+- Classification: 12-20 docs/min
+- Total 1000 docs: 70-115 minutes
+
+
+🔒 SÉCURITÉ
+-----------
+
+✅ Traitement 100% local
+✅ Aucune API cloud
+✅ Données médicales sécurisées
+✅ Base SQLite non chiffrée (chiffrer disque si très sensible)
+
+
+📞 SUPPORT
+----------
+
+Logs détaillés: logs/error.log
+Tester système: python test_installation.py ou test_install.bat
+Documentation Ollama: https://ollama.com/docs
+
+
+VERSION: 1.0
+DATE: 2024
